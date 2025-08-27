@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FreshCart</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons for password toggle -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom focus style for better accessibility */
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #2dd4bf; /* A nice teal focus ring */
+            border-color: #2dd4bf;
+        }
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- Left Side: Image Section -->
+            <div class="w-full md:w-1/2 relative">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2874&auto=format&fit=crop" 
+                     alt="A basket full of fresh groceries" 
+                     class="w-full h-full object-cover"
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x1200/a7f3d0/15803d?text=Fresh+Groceries';">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8 text-white">
+                    <h1 class="text-4xl font-bold leading-tight">Freshness Delivered <br> to Your Doorstep.</h1>
+                    <p class="mt-4 text-lg text-gray-200">Sign in to access exclusive deals and manage your orders.</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Form Section -->
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                <div class="max-w-md mx-auto w-full">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-2 mb-8">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.993.883L4 8v9a1 1 0 001 1h10a1 1 0 001-1V8l-.007-.117A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 011-1h8a1 1 0 011 1v6a1 1 0 01-1 1H7a1 1 0 01-1-1v-6z" clip-rule="evenodd" />
+                        </svg>
+                        <h2 class="text-2xl font-bold text-gray-800">FreshCart</h2>
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back!</h3>
+                    <p class="text-gray-500 mb-8">Please enter your details to log in.</p>
+
+                    <form id="loginForm" action="#" method="POST" class="space-y-6">
+                        <!-- Email Input -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <div class="mt-1">
+                                <input id="email" name="email" type="email" autocomplete="email" required
+                                    class="form-input w-full px-4 py-3 bg-gray-100 border-gray-200 rounded-lg transition duration-300"
+                                    placeholder="you@example.com">
+                            </div>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                                <a href="#" class="text-sm font-medium text-teal-600 hover:text-teal-500">Forgot password?</a>
+                            </div>
+                            <div class="mt-1 relative">
+                                <input id="password" name="password" type="password" autocomplete="current-password" required
+                                    class="form-input w-full px-4 py-3 bg-gray-100 border-gray-200 rounded-lg transition duration-300"
+                                    placeholder="Enter your password">
+                                <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 px-4 flex items-center text-gray-500 hover:text-gray-700">
+                                    <i data-feather="eye" class="h-5 w-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div>
+                            <button type="submit"
+                                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition duration-300 transform hover:scale-105">
+                                Log In
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Divider -->
+                    <div class="mt-8 flex items-center justify-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                        <span class="px-4 text-sm text-gray-500 bg-white">Or continue with</span>
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+
+                    <!-- Social Login Buttons -->
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button class="w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition duration-300">
+                            <img class="w-5 h-5 mr-2" src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google logo">
+                            Google
+                        </button>
+                        <button class="w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition duration-300">
+                            <img class="w-5 h-5 mr-2" src="https://www.svgrepo.com/show/448224/facebook.svg" alt="Facebook logo">
+                            Facebook
+                        </button>
+                    </div>
+
+                    <!-- Sign Up Link -->
+                    <p class="mt-8 text-center text-sm text-gray-600">
+                        Don't have an account?
+                        <a href="#" class="font-medium text-teal-600 hover:text-teal-500">
+                            Sign up now
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Password visibility toggle
+        const togglePassword = document.querySelector('#togglePassword');
+        const password = document.querySelector('#password');
+
+        togglePassword.addEventListener('click', function (e) {
+            // toggle the type attribute
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            
+            // toggle the eye icon
+            const icon = this.querySelector('i');
+            if (type === 'password') {
+                icon.setAttribute('data-feather', 'eye');
+            } else {
+                icon.setAttribute('data-feather', 'eye-off');
+            }
+            feather.replace(); // Re-initialize icons to render the change
+        });
+
+        // Simple form validation feedback (can be expanded)
+        const form = document.getElementById('loginForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual submission for this demo
+            
+            // You can add more complex validation logic here
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            if (email && pass) {
+                // In a real app, you would send this to a server
+                console.log('Form submitted with:', { email, pass });
+                
+                // Example of showing a success message (replace with a proper modal/toast)
+                const button = this.querySelector('button[type="submit"]');
+                button.textContent = 'Logging in...';
+                button.classList.add('opacity-75', 'cursor-not-allowed');
+
+                setTimeout(() => {
+                    // Simulate a successful login
+                    button.textContent = 'Log In';
+                    button.classList.remove('opacity-75', 'cursor-not-allowed');
+                    alert('Login successful! (This is a demo)');
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>
